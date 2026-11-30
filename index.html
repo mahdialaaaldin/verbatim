@@ -2620,6 +2620,13 @@
            Event wiring & init
            ========================================================= */
         function bindDelegates () {
+            if (navigator.standalone === true) {
+                // iOS Home Screen web apps may allow pinch gestures despite the viewport limits.
+                const preventPinchZoom = (event) => event.preventDefault();
+                document.addEventListener('gesturestart', preventPinchZoom, { passive: false });
+                document.addEventListener('gesturechange', preventPinchZoom, { passive: false });
+            }
+
             $('tonePresetsCarousel').addEventListener('click', (e) => {
                 const b = e.target.closest('[data-preset]');
                 if (b) triggerAI(b.dataset.preset);
