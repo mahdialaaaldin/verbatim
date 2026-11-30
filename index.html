@@ -831,7 +831,9 @@
             state.tab = tab;
             const isInput = tab === 'input';
             $('inputCard').classList.toggle('hidden', !isInput);
-            $('outputCard').classList.toggle('hidden', isInput);
+            const outputCard = $('outputCard');
+            outputCard.classList.toggle('hidden', isInput);
+            outputCard.classList.toggle('flex', !isInput);
             $('tabIndicator').style.transform = isInput ? 'translateX(0)' : 'translateX(100%)';
             const on = [ 'text-white' ], off = [ 'text-slate-500', 'dark:text-slate-400' ];
             const [ active, inactive ] = isInput ? [ $('tabBtnInput'), $('tabBtnOutput') ] : [ $('tabBtnOutput'), $('tabBtnInput') ];
