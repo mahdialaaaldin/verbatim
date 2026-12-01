@@ -19,15 +19,175 @@
     <link rel="manifest" href="https://mahdialaaaldin.github.io/verbatim/manifest.json">
     <meta name="theme-color" content="#070a13">
 
+    <style>
+        :root {
+            --canvas: #f8fafc; --canvas-dark: #070a13;
+            --accent-50: 238 242 255;
+            --accent-100: 224 231 255;
+            --accent-200: 199 210 254;
+            --accent-300: 165 180 252;
+            --accent-400: 129 140 248;
+            --accent-500: 99 102 241;
+            --accent-600: 79 70 229;
+            --accent-700: 67 56 202;
+            --accent-800: 55 48 163;
+            --accent-900: 49 46 129;
+            --accent-950: 30 27 75;
+            --brand-400: 232 121 249;
+            --brand-500: 217 70 239;
+            --brand-600: 192 38 211;
+        }
+        :root[data-accent="ocean"] {
+            --canvas: #edfafd; --canvas-dark: #07151c;
+            --accent-50: 236 254 255;
+            --accent-100: 207 250 254;
+            --accent-200: 165 243 252;
+            --accent-300: 103 232 249;
+            --accent-400: 34 211 238;
+            --accent-500: 8 145 178;
+            --accent-600: 14 116 144;
+            --accent-700: 21 94 117;
+            --accent-800: 22 78 99;
+            --accent-900: 22 78 99;
+            --accent-950: 8 51 68;
+            --brand-400: 96 165 250;
+            --brand-500: 37 99 235;
+            --brand-600: 29 78 216;
+        }
+        :root[data-accent="forest"] {
+            --canvas: #effaf4; --canvas-dark: #091710;
+            --accent-50: 236 253 245;
+            --accent-100: 209 250 229;
+            --accent-200: 167 243 208;
+            --accent-300: 110 231 183;
+            --accent-400: 52 211 153;
+            --accent-500: 5 150 105;
+            --accent-600: 4 120 87;
+            --accent-700: 6 95 70;
+            --accent-800: 6 78 59;
+            --accent-900: 6 78 59;
+            --accent-950: 2 44 34;
+            --brand-400: 163 230 53;
+            --brand-500: 77 124 15;
+            --brand-600: 63 98 18;
+        }
+        :root[data-accent="rose"] {
+            --canvas: #fff3f6; --canvas-dark: #1b0d15;
+            --accent-50: 255 241 242;
+            --accent-100: 255 228 230;
+            --accent-200: 254 205 211;
+            --accent-300: 253 164 175;
+            --accent-400: 251 113 133;
+            --accent-500: 225 29 72;
+            --accent-600: 190 18 60;
+            --accent-700: 159 18 57;
+            --accent-800: 136 19 55;
+            --accent-900: 136 19 55;
+            --accent-950: 76 5 25;
+            --brand-400: 244 114 182;
+            --brand-500: 219 39 119;
+            --brand-600: 190 24 93;
+        }
+        :root[data-accent="sunset"] {
+            --canvas: #fff7f0; --canvas-dark: #21120c;
+            --accent-50: 255 247 237;
+            --accent-100: 255 237 213;
+            --accent-200: 254 215 170;
+            --accent-300: 253 186 116;
+            --accent-400: 251 146 60;
+            --accent-500: 234 88 12;
+            --accent-600: 194 65 12;
+            --accent-700: 154 52 18;
+            --accent-800: 124 45 18;
+            --accent-900: 124 45 18;
+            --accent-950: 67 20 7;
+            --brand-400: 253 164 175;
+            --brand-500: 225 29 72;
+            --brand-600: 190 18 60;
+        }
+        :root[data-accent="amber"] {
+            --canvas: #fffaf0; --canvas-dark: #1b1508;
+            --accent-50: 255 251 235;
+            --accent-100: 254 243 199;
+            --accent-200: 253 230 138;
+            --accent-300: 252 211 77;
+            --accent-400: 251 191 36;
+            --accent-500: 183 121 9;
+            --accent-600: 161 98 7;
+            --accent-700: 133 77 14;
+            --accent-800: 113 63 18;
+            --accent-900: 113 63 18;
+            --accent-950: 69 26 3;
+            --brand-400: 253 186 116;
+            --brand-500: 180 83 9;
+            --brand-600: 146 64 14;
+        }
+        :root[data-accent="violet"] {
+            --canvas: #f9f5ff; --canvas-dark: #150c22;
+            --accent-50: 245 243 255;
+            --accent-100: 237 233 254;
+            --accent-200: 221 214 254;
+            --accent-300: 196 181 253;
+            --accent-400: 167 139 250;
+            --accent-500: 139 92 246;
+            --accent-600: 124 58 237;
+            --accent-700: 109 40 217;
+            --accent-800: 91 33 182;
+            --accent-900: 76 29 149;
+            --accent-950: 46 16 101;
+            --brand-400: 232 121 249;
+            --brand-500: 162 28 175;
+            --brand-600: 134 25 143;
+        }
+        :root[data-accent="sapphire"] {
+            --canvas: #f1f6ff; --canvas-dark: #080f24;
+            --accent-50: 239 246 255;
+            --accent-100: 219 234 254;
+            --accent-200: 191 219 254;
+            --accent-300: 147 197 253;
+            --accent-400: 96 165 250;
+            --accent-500: 37 99 235;
+            --accent-600: 29 78 216;
+            --accent-700: 30 64 175;
+            --accent-800: 30 58 138;
+            --accent-900: 23 37 84;
+            --accent-950: 12 27 67;
+            --brand-400: 129 140 248;
+            --brand-500: 67 56 202;
+            --brand-600: 55 48 163;
+        }
+        :root, :root body.app-body { background-color: var(--canvas); }
+        :root.dark, :root.dark body.app-body { background-color: var(--canvas-dark); }
+        .accent-option {
+            position: relative; display: inline-grid; place-items: center;
+            width: 36px; min-height: 44px; cursor: pointer;
+        }
+        .accent-swatch {
+            display: block; width: 28px; height: 28px;
+            border-radius: 50%; background-color: var(--swatch);
+        }
+        .accent-option input:checked + .accent-swatch {
+            box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--swatch), 0 0 12px 3px var(--swatch);
+        }
+        .dark .accent-option input:checked + .accent-swatch {
+            box-shadow: 0 0 0 2px var(--canvas-dark), 0 0 0 4px var(--swatch), 0 0 12px 3px var(--swatch);
+        }
+        .accent-option input:focus-visible + .accent-swatch {
+            outline: 2px solid currentColor; outline-offset: 5px;
+        }
+    </style>
     <!-- Apply theme before first paint (prevents light/dark flash) -->
     <script>
         (function () {
             try {
+                var accent = localStorage.getItem('cs_accent');
+                document.documentElement.dataset.accent = ['indigo', 'sunset', 'amber', 'forest', 'ocean', 'violet', 'rose', 'sapphire'].includes(accent) ? accent : 'indigo';
                 var saved = localStorage.getItem('cs_theme');
-                var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var dark = saved === 'dark' || (saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
                 document.documentElement.classList.toggle('dark', dark);
                 var meta = document.querySelector('meta[name="theme-color"]');
-                if (meta) meta.setAttribute('content', dark ? '#070a13' : '#f8fafc');
+                var canvas = getComputedStyle(document.documentElement).getPropertyValue(dark ? '--canvas-dark' : '--canvas').trim();
+                if (meta) meta.setAttribute('content', canvas);
             } catch (e) { }
         })();
     </script>
@@ -43,6 +203,26 @@
             darkMode: 'class',
             theme: {
                 extend: {
+                    colors: {
+                        indigo: {
+                            50: 'rgb(var(--accent-50) / <alpha-value>)',
+                            100: 'rgb(var(--accent-100) / <alpha-value>)',
+                            200: 'rgb(var(--accent-200) / <alpha-value>)',
+                            300: 'rgb(var(--accent-300) / <alpha-value>)',
+                            400: 'rgb(var(--accent-400) / <alpha-value>)',
+                            500: 'rgb(var(--accent-500) / <alpha-value>)',
+                            600: 'rgb(var(--accent-600) / <alpha-value>)',
+                            700: 'rgb(var(--accent-700) / <alpha-value>)',
+                            800: 'rgb(var(--accent-800) / <alpha-value>)',
+                            900: 'rgb(var(--accent-900) / <alpha-value>)',
+                            950: 'rgb(var(--accent-950) / <alpha-value>)'
+                        },
+                        brand: {
+                            400: 'rgb(var(--brand-400) / <alpha-value>)',
+                            500: 'rgb(var(--brand-500) / <alpha-value>)',
+                            600: 'rgb(var(--brand-600) / <alpha-value>)'
+                        }
+                    },
                     fontFamily: {
                         sans: [ 'Inter', 'Noto Sans Arabic', 'system-ui', 'sans-serif' ],
                         display: [ 'Outfit', 'Noto Sans Arabic', 'sans-serif' ],
@@ -88,8 +268,8 @@
         .scrollbar-none::-webkit-scrollbar { display: none; }
         .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
 
-        .glow-aura { background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.05) 0%, rgba(168, 85, 247, 0.02) 50%, transparent 100%); }
-        .dark .glow-aura { background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.12) 0%, rgba(168, 85, 247, 0.05) 50%, transparent 100%); }
+        .glow-aura { background: radial-gradient(circle at 50% 50%, rgb(var(--accent-500) / 0.05) 0%, rgb(var(--brand-500) / 0.02) 50%, transparent 100%); }
+        .dark .glow-aura { background: radial-gradient(circle at 50% 50%, rgb(var(--accent-500) / 0.12) 0%, rgb(var(--brand-500) / 0.05) 50%, transparent 100%); }
 
         ins.diff-added, del.diff-removed { padding: 0 .125rem; border-radius: .25rem; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
         ins.diff-added { background-color: rgba(16, 185, 129, 0.15); color: #065f46; text-decoration: none; }
@@ -118,9 +298,9 @@
         #userInput, #mirrorOutput { unicode-bidi: plaintext; }
 
         .gen-bar { position: absolute; top: 0; left: 0; right: 0; height: 2px; overflow: hidden; z-index: 20; }
-        .gen-bar::before { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; background: linear-gradient(90deg, transparent, #6366f1, #d946ef, transparent); animation: genbar 1.1s ease-in-out infinite; }
+        .gen-bar::before { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; background: linear-gradient(90deg, transparent, rgb(var(--accent-500)), rgb(var(--brand-500)), transparent); animation: genbar 1.1s ease-in-out infinite; }
         @keyframes genbar { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
-        .streaming::after { content: '▍'; margin-inline-start: 1px; color: #6366f1; animation: caret-blink 1s steps(2) infinite; }
+        .streaming::after { content: '▍'; margin-inline-start: 1px; color: rgb(var(--accent-500)); animation: caret-blink 1s steps(2) infinite; }
         @keyframes caret-blink { 50% { opacity: 0; } }
 
         @media (prefers-reduced-motion: reduce) {
@@ -142,7 +322,7 @@
                 </div>
                 <div class="min-w-0">
                     <h1 class="font-bold text-base sm:text-lg text-slate-800 dark:text-slate-100 font-display leading-tight truncate">
-                        Verbatim <span class="bg-gradient-to-r from-indigo-500 to-fuchsia-500 dark:from-indigo-400 dark:to-fuchsia-400 bg-clip-text text-transparent">Studio</span>
+                        Verbatim <span class="bg-gradient-to-r from-indigo-500 to-brand-500 dark:from-indigo-400 dark:to-brand-400 bg-clip-text text-transparent">Studio</span>
                     </h1>
                     <button type="button" id="currentProviderLabel" onclick="openSettings()" title="Open AI settings"
                         class="text-[10px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 hover:text-indigo-600 dark:hover:text-indigo-400 transition max-w-full">
@@ -313,7 +493,7 @@
         <div class="flex items-center gap-2 max-w-md mx-auto">
             <button type="button" id="dockMic" onclick="toggleDictation()" class="icon-btn !w-11 !h-11 !rounded-2xl" aria-label="Voice dictation" title="Voice dictation"><i class="fa-solid fa-microphone"></i></button>
             <button type="button" onclick="pasteFromClipboard()" class="icon-btn !w-11 !h-11 !rounded-2xl" aria-label="Paste" title="Paste"><i class="fa-regular fa-paste"></i></button>
-            <button type="button" id="dockPrimary" onclick="dockPrimaryClick()" class="flex-1 h-11 min-w-0 rounded-2xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white text-sm font-semibold shadow-lg shadow-indigo-600/25 active:scale-[.98] transition flex items-center justify-center gap-2 px-3">
+            <button type="button" id="dockPrimary" onclick="dockPrimaryClick()" class="flex-1 h-11 min-w-0 rounded-2xl bg-gradient-to-r from-indigo-600 to-brand-600 text-white text-sm font-semibold shadow-lg shadow-indigo-600/25 active:scale-[.98] transition flex items-center justify-center gap-2 px-3">
                 <i id="dockPrimaryIcon" class="fa-solid fa-star text-amber-300 text-xs"></i><span id="dockPrimaryLabel" class="truncate">Correct &amp; Polish</span>
             </button>
             <button type="button" onclick="copyOutput()" class="icon-btn !w-11 !h-11 !rounded-2xl" aria-label="Copy result" title="Copy result"><i class="fa-regular fa-copy"></i></button>
@@ -365,6 +545,63 @@
             </div>
 
             <div class="p-5 sm:p-6 flex flex-col gap-6 overflow-y-auto overscroll-contain flex-1">
+                <div>
+                    <label for="appearanceMode" class="field-label">Appearance</label>
+                    <select id="appearanceMode" class="field" aria-describedby="appearanceHelp">
+                        <option value="system">System (automatic)</option>
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
+                    <p id="appearanceHelp" class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">System follows your device’s light and dark appearance.</p>
+                </div>
+
+                <fieldset class="min-w-0" aria-describedby="accentHelp">
+                    <legend class="text-xs font-semibold text-slate-600 dark:text-slate-300">Theme Accent Color</legend>
+                    <div class="flex flex-wrap items-center gap-x-0.5">
+                        <label class="accent-option" title="Classic Indigo">
+                            <input type="radio" name="colorTheme" value="indigo" class="sr-only" checked>
+                            <span class="accent-swatch" style="--swatch: #6366f1" aria-hidden="true"></span>
+                            <span class="sr-only">Classic Indigo</span>
+                        </label>
+                        <label class="accent-option" title="Sunset Orange">
+                            <input type="radio" name="colorTheme" value="sunset" class="sr-only">
+                            <span class="accent-swatch" style="--swatch: #ff6b00" aria-hidden="true"></span>
+                            <span class="sr-only">Sunset Orange</span>
+                        </label>
+                        <label class="accent-option" title="Amber Yellow">
+                            <input type="radio" name="colorTheme" value="amber" class="sr-only">
+                            <span class="accent-swatch" style="--swatch: #ffcc00" aria-hidden="true"></span>
+                            <span class="sr-only">Amber Yellow</span>
+                        </label>
+                        <label class="accent-option" title="Emerald Green">
+                            <input type="radio" name="colorTheme" value="forest" class="sr-only">
+                            <span class="accent-swatch" style="--swatch: #00d969" aria-hidden="true"></span>
+                            <span class="sr-only">Emerald Green</span>
+                        </label>
+                        <label class="accent-option" title="Ocean Cyan">
+                            <input type="radio" name="colorTheme" value="ocean" class="sr-only">
+                            <span class="accent-swatch" style="--swatch: #00def4" aria-hidden="true"></span>
+                            <span class="sr-only">Ocean Cyan</span>
+                        </label>
+                        <label class="accent-option" title="Electric Violet">
+                            <input type="radio" name="colorTheme" value="violet" class="sr-only">
+                            <span class="accent-swatch" style="--swatch: #b34cff" aria-hidden="true"></span>
+                            <span class="sr-only">Electric Violet</span>
+                        </label>
+                        <label class="accent-option" title="Neon Rose">
+                            <input type="radio" name="colorTheme" value="rose" class="sr-only">
+                            <span class="accent-swatch" style="--swatch: #ff2172" aria-hidden="true"></span>
+                            <span class="sr-only">Neon Rose</span>
+                        </label>
+                        <label class="accent-option" title="Midnight Sapphire">
+                            <input type="radio" name="colorTheme" value="sapphire" class="sr-only">
+                            <span class="accent-swatch" style="--swatch: #174eb8" aria-hidden="true"></span>
+                            <span class="sr-only">Midnight Sapphire</span>
+                        </label>
+                    </div>
+                    <p id="accentHelp" class="text-xs text-slate-500 dark:text-slate-400">Choose the primary accent color used across buttons, glows, highlights, and borders.</p>
+                </fieldset>
+
                 <!-- Connection -->
                 <div class="flex flex-col gap-4">
                     <div class="settings-heading"><i class="fa-solid fa-plug"></i> Gemini Connection</div>
@@ -767,19 +1004,38 @@
         /* =========================================================
            Theme
            ========================================================= */
-        function applyTheme (theme, persist = true) {
-            const dark = theme === 'dark';
+        function updateThemeColor (dark, meta = document.querySelector('meta[name="theme-color"]')) {
+            const canvas = getComputedStyle(document.documentElement).getPropertyValue(dark ? '--canvas-dark' : '--canvas').trim();
+            if (meta) meta.setAttribute('content', canvas);
+        }
+        function applyAccent (value) {
+            const options = [...document.querySelectorAll('input[name="colorTheme"]')];
+            const selected = options.find((option) => option.value === value) || options[0];
+            selected.checked = true;
+            document.documentElement.dataset.accent = selected.value;
+            updateThemeColor(document.documentElement.classList.contains('dark'));
+        }
+        const systemAppearance = window.matchMedia('(prefers-color-scheme: dark)');
+        const appearanceModes = ['system', 'light', 'dark'];
+        function getAppearanceMode () {
+            const saved = store.get('cs_theme');
+            return appearanceModes.includes(saved) ? saved : 'system';
+        }
+        function applyTheme (mode, persist = true) {
+            const dark = mode === 'dark' || (mode === 'system' && systemAppearance.matches);
+            $('appearanceMode').value = mode;
             document.documentElement.classList.toggle('dark', dark);
             const meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', dark ? '#070a13' : '#f8fafc');
+            updateThemeColor(dark, meta);
             const btn = $('themeToggleBtn');
             btn.querySelector('i').className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
             btn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
-            if (persist) store.set('cs_theme', dark ? 'dark' : 'light');
+            btn.setAttribute('aria-label', btn.title);
+            if (persist) store.set('cs_theme', mode);
         }
         function initTheme () {
-            const saved = store.get('cs_theme');
-            applyTheme(saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'), false);
+            applyAccent(store.get('cs_accent'));
+            applyTheme(getAppearanceMode(), false);
         }
         function toggleTheme () {
             const dark = !document.documentElement.classList.contains('dark');
@@ -2319,6 +2575,17 @@
             $(id).addEventListener('change', (e) => { store.set(key, String(e.target.checked)); if (after) after(e.target.checked); flashSaved(); });
         }
         function bindSettings () {
+            $('appearanceMode').addEventListener('change', (event) => {
+                applyTheme(event.target.value);
+                flashSaved();
+            });
+            document.querySelectorAll('input[name="colorTheme"]').forEach((option) => {
+                option.addEventListener('change', () => {
+                    applyAccent(option.value);
+                    store.set('cs_accent', option.value);
+                    flashSaved();
+                });
+            });
             apiKeyInput.addEventListener('input', debounce(() => {
                 store.set('cs_gemini_key', apiKeyInput.value.trim());
                 updateProviderLabel();
@@ -2391,7 +2658,9 @@
         function exportSettings () {
             const data = {
                 app: 'verbatim-studio', version: 2, exportDate: new Date().toISOString(),
-                theme: store.get('cs_theme', 'dark'),
+                theme: getAppearanceMode(),
+                accent: document.documentElement.dataset.accent,
+                showDiff: state.showDiff,
                 geminiModel: getSelectedModel(),
                 historyMode: getHistoryMode(),
                 historyRetention: store.get('cs_history_retention', 'never'),
@@ -2421,7 +2690,10 @@
                 try {
                     const s = JSON.parse(e.target.result);
                     if (!s || typeof s !== 'object' || Array.isArray(s)) throw new Error('Not a settings file');
-                    if (s.theme === 'dark' || s.theme === 'light') { store.set('cs_theme', s.theme); applyTheme(s.theme, false); }
+                    if (appearanceModes.includes(s.theme)) store.set('cs_theme', s.theme);
+                    const accentOptions = [...document.querySelectorAll('input[name="colorTheme"]')];
+                    if (accentOptions.some((option) => option.value === s.accent)) store.set('cs_accent', s.accent);
+                    if (typeof s.showDiff === 'boolean') store.set('cs_show_diff', String(s.showDiff));
                     if (typeof s.geminiModel === 'string' && /^[\w.\-]{1,80}$/.test(s.geminiModel)) store.set('cs_gemini_model', s.geminiModel);
                     if (HISTORY_MODES.includes(s.historyMode)) store.set('cs_history_mode', s.historyMode);
                     if (RETENTIONS.includes(s.historyRetention)) store.set('cs_history_retention', s.historyRetention);
@@ -2466,6 +2738,9 @@
         function toggleResetConfirm (show) { $('resetConfirmBox').classList.toggle('hidden', !show); }
         function executeResetToDefaults () {
             const clearLogs = $('resetClearHistoryCheckbox').checked;
+            store.remove('cs_accent');
+            store.remove('cs_theme');
+            store.remove('cs_show_diff');
             [ 'cs_gemini_key', 'cs_protected_terms', 'cs_custom_instructions', 'cs_enabled_ai_actions', 'cs_model_list', 'cs_custom_presets', 'cs_dictation_lang' ].forEach((k) => store.remove(k));
             Object.entries({
                 cs_gemini_model: DEFAULT_MODEL, cs_history_mode: 'enabled', cs_history_retention: 'never', cs_custom_retention_days: '',
@@ -2483,6 +2758,9 @@
             showToast('Reset all settings to factory defaults');
         }
         function applyAllSettings () {
+            initTheme();
+            state.showDiff = store.getBool('cs_show_diff', false);
+            applyDiffButtonState();
             toggleOfflineUtilities(store.getBool('cs_enable_offline_utilities', true));
             refreshPresetUI();
             renderModelOptions();
@@ -2678,9 +2956,15 @@
 
             const onLayoutChange = () => { if (!state.output) renderOutput(); };
             if (mqMobile.addEventListener) mqMobile.addEventListener('change', onLayoutChange); else mqMobile.addListener(onLayoutChange);
-            const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
-            const onSystemTheme = (e) => { if (!store.get('cs_theme')) applyTheme(e.matches ? 'dark' : 'light', false); };
-            if (mqDark.addEventListener) mqDark.addEventListener('change', onSystemTheme); else mqDark.addListener(onSystemTheme);
+            const syncSystemAppearance = () => {
+                if (getAppearanceMode() === 'system') applyTheme('system', false);
+            };
+            if (systemAppearance.addEventListener) systemAppearance.addEventListener('change', syncSystemAppearance);
+            else systemAppearance.addListener(syncSystemAppearance);
+            window.addEventListener('pageshow', syncSystemAppearance);
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') syncSystemAppearance();
+            });
         }
 
         function init () {
